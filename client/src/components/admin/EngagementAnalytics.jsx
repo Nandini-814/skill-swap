@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchEngagementStats } from '../../redux/slices/adminSlice';
 import { FaFacebookF, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
+
 
 // Helper to turn zero-based index into ordinal label
 const getOrdinal = (i) => {
@@ -9,10 +10,10 @@ const getOrdinal = (i) => {
   if (n === 1) return '1st';
   if (n === 2) return '2nd';
   if (n === 3) return '3rd';
-  return $`{n}th`;
+  return `${n}th`;
 };
 
-const UserCard = React.memo(({ user, rank }) => {
+const UserCard = ({ user, rank }) => {
   const {
     name,
     email,
@@ -27,38 +28,12 @@ const UserCard = React.memo(({ user, rank }) => {
 
   const defaultAvatar = '/default-avatar.png';
 
-  // Memoize computed values for performance
-  const ordinal = useMemo(() => getOrdinal(rank), [rank]);
-  const pictureUrl = useMemo(
-    () =>
-      profilePicture
-        ? "http://localhost:5000/uploads/profile-pictures/${profilePicture}"
-        : defaultAvatar,
-    [profilePicture]
-  );
-  const teachSkills = useMemo(
-    () => skillsToTeach.map((skill, i) => (
-      <span key={i} className="text-xs bg-blue-100 text-blue-900 px-2 py-1 rounded-full">
-        {skill}
-      </span>
-    )),
-    [skillsToTeach]
-  );
-  const learnSkills = useMemo(
-    () => skillsToLearn.map((skill, i) => (
-      <span key={i} className="text-xs bg-blue-100 text-blue-900 px-2 py-1 rounded-full">
-        {skill}
-      </span>
-    )),
-    [skillsToLearn]
-  );
-
   return (
     <div className="relative bg-white border border-blue-900 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-200 mb-6">
       {/* Golden Ribbon */}
       <div className="absolute top-0 left-0">
         <span className="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold px-3 py-1 rounded-br-lg">
-          #{ordinal}
+          #{getOrdinal(rank)}
         </span>
       </div>
 
@@ -66,9 +41,13 @@ const UserCard = React.memo(({ user, rank }) => {
       <div className="flex items-center px-6 py-4 bg-blue-900 text-white">
         <img
           className="h-14 w-14 rounded-full object-cover border-2 border-white"
-          src={pictureUrl}
+          src={
+            profilePicture
+              ? `http://localhost:5000/uploads/profile-pictures/${profilePicture}`
+              : defaultAvatar
+          }
           alt={`${name}'s avatar`}
-          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = defaultAvatar; }}
+          onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = defaultAvatar; }}
         />
         <div className="ml-4">
           <h3 className="text-xl font-semibold">{name}</h3>
@@ -79,7 +58,7 @@ const UserCard = React.memo(({ user, rank }) => {
         </span>
       </div>
 
-      {/* Body */}
+      {/* Body (text-left ensures all headings/content align to the left) */}
       <div className="px-6 py-4 space-y-4 text-left">
         <div className="flex flex-wrap gap-8 text-blue-900 justify-start">
           <div>
@@ -95,14 +74,36 @@ const UserCard = React.memo(({ user, rank }) => {
         <div>
           <h4 className="font-medium text-blue-900">Skills To Teach</h4>
           <div className="flex flex-wrap gap-2 mt-1 justify-start">
-            {skillsToTeach.length ? teachSkills : <span className="text-xs text-gray-500">None</span>}
+            {skillsToTeach.length ? (
+              skillsToTeach.map((skill, i) => (
+                <span
+                  key={i}
+                  className="text-xs bg-blue-100 text-blue-900 px-2 py-1 rounded-full"
+                >
+                  {skill}
+                </span>
+              ))
+            ) : (
+              <span className="text-xs text-gray-500">None</span>
+            )}
           </div>
         </div>
 
         <div>
           <h4 className="font-medium text-blue-900">Skills To Learn</h4>
           <div className="flex flex-wrap gap-2 mt-1 justify-start">
-            {skillsToLearn.length ? learnSkills : <span className="text-xs text-gray-500">None</span>}
+            {skillsToLearn.length ? (
+              skillsToLearn.map((skill, i) => (
+                <span
+                  key={i}
+                  className="text-xs bg-blue-100 text-blue-900 px-2 py-1 rounded-full"
+                >
+                  {skill}
+                </span>
+              ))
+            ) : (
+              <span className="text-xs text-gray-500">None</span>
+            )}
           </div>
         </div>
 
@@ -150,7 +151,7 @@ const UserCard = React.memo(({ user, rank }) => {
       </div>
     </div>
   );
-});
+};
 
 const EngagementAnalytics = () => {
   const dispatch = useDispatch();
@@ -160,20 +161,22 @@ const EngagementAnalytics = () => {
     dispatch(fetchEngagementStats());
   }, [dispatch]);
 
-  const users = useMemo(() => engagementStats.mostActiveUsers || [], [engagementStats]);
-  const userCards = useMemo(
-    () => users.map((user, idx) => <UserCard key={user.userId} user={user} rank={idx} />),
-    [users]
-  );
-
   if (loading) return <p className="text-gray-600 p-6">Loading...</p>;
   if (error) return <p className="text-red-600 p-6">Error: {error}</p>;
+
+  const users = engagementStats.mostActiveUsers || [];
 
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-blue-900 mb-6">Most Active Users</h1>
       <div>
-        {users.length ? userCards : <p className="text-gray-500">No active user data available.</p>}
+        {users.length ? (
+          users.map((user, idx) => (
+            <UserCard key={user.userId} user={user} rank={idx} />
+          ))
+        ) : (
+          <p className="text-gray-500">No active user data available.</p>
+        )}
       </div>
     </div>
   );

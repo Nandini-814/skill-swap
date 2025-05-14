@@ -125,6 +125,24 @@ const getAcceptedSessions = async (req, res) => {
   }
 };
 
+// Get only accepted sessions for the logged-in user
+const getOnlyAcceptedSessions = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const sessions = await Session.find({
+      $or: [
+        { userId1: userId, status: 'accepted' },
+        { userId2: userId, status: 'accepted' },
+      ],
+    }).populate('userId1').populate('userId2'); // Populate user details
+
+    res.json(sessions);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+};
+
 // Get completed sessions for the logged-in user
 const getCompletedSessions = async (req, res) => {
   try {
@@ -289,7 +307,7 @@ const scheduleSession = async (req, res) => {
 const markSessionAsCompletedOrCanceled = async (req, res) => {
   const { sessionId, status, rating, feedback } = req.body;
   const userId = req.user.id;
-
+  console.log('Recieved Status: ', status);
   try {
     const session = await Session.findById(sessionId);
     if (!session) {
@@ -306,6 +324,7 @@ const markSessionAsCompletedOrCanceled = async (req, res) => {
     };
 
     if (status === 'completed') {
+      console.log('I have Recieved and marked Status: ', status);
       if (session.userId1.toString() === userId) {
         update.ratingByUser1 = rating;
         update.feedbackByUser1 = feedback;
@@ -328,7 +347,19 @@ const markSessionAsCompletedOrCanceled = async (req, res) => {
 
       return res.json({ msg: 'Session updated successfully' });
     } else {
+
+      if (session.userId1.toString() === userId) {
+        update.ratingByUser1 = rating;
+        update.feedbackByUser1 = feedback;
+        update.feedbackGivenByUser1 = true;
+      } else {
+        update.ratingByUser2 = rating;
+        update.feedbackByUser2 = feedback;
+        update.feedbackGivenByUser2 = true;
+      }
+
       update.sessionClosed = true;
+
       await Session.findByIdAndUpdate(sessionId, update, { new: true });
 
       await sendNotificationForSessionCancellation(session.userId1);
@@ -381,4 +412,4 @@ const getUserAverageRating = async (req, res) => {
   }
 };
 
-module.exports = { upload, io: sessionSocket, sendSessionRequest, acceptSessionRequest, getPendingSessions, getAcceptedSessions, getCompletedSessions, getCanceledSessions, sendMessage, getMessages, setSocketIO, scheduleSession, markSessionAsCompletedOrCanceled, getUserAverageRating  };  // Export setSocketIO to set io
+module.exports = { upload, io: sessionSocket, sendSessionRequest, acceptSessionRequest, getPendingSessions, getAcceptedSessions, getCompletedSessions, getCanceledSessions, sendMessage, getMessages, setSocketIO, scheduleSession, markSessionAsCompletedOrCanceled, getUserAverageRating, getOnlyAcceptedSessions  };  // Export setSocketIO to set io

@@ -1,6 +1,4 @@
-// client/src/components/admin/UserManagement.jsx
-
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   fetchUsers,
@@ -45,6 +43,55 @@ const UserManagement = () => {
   const handleUnblock = id => {
     dispatch(unblockUser(id)).then(() => dispatch(fetchUsers()));
   };
+
+  // Memoize derived rows to avoid re-render on unrelated state changes
+  const userRows = useMemo(
+    () => users.map(u => {
+      const isBlocked = u.status === 'blocked';
+      return (
+        <tr key={u._id} className="bg-white border-t border-blue-700">
+          <td className="p-3 text-center border-r border-blue-700 text-blue-900">
+            {u.name}
+          </td>
+          <td className="p-3 text-center border-r border-blue-700 text-blue-900">
+            {u.email}
+          </td>
+          <td className="p-3 text-center border-r border-blue-700 text-blue-900 capitalize">
+            {u.role}
+          </td>
+          <td className="p-3 text-center border-r border-blue-700">
+            <span
+              className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${
+                isBlocked
+                  ? 'bg-red-600 text-white'
+                  : 'bg-green-600 text-white'
+              }`}
+            >
+              {isBlocked ? 'Blocked' : 'Active'}
+            </span>
+          </td>
+          <td className="p-3 text-center text-blue-900">
+            {isBlocked ? (
+              <button
+                onClick={() => handleUnblock(u._id)}
+                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold shadow"
+              >
+                Unblock
+              </button>
+            ) : (
+              <button
+                onClick={() => handleDelete(u._id)}
+                className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-semibold shadow"
+              >
+                Delete
+              </button>
+            )}
+          </td>
+        </tr>
+      );
+    }),
+    [users]
+  );
 
   return (
     <div className="p-6 space-y-6">
@@ -120,50 +167,7 @@ const UserManagement = () => {
               </tr>
             </thead>
             <tbody>
-              {users.map(u => {
-                const isBlocked = u.status === 'blocked';
-                return (
-                  <tr key={u._id} className="bg-white border-t border-blue-700">
-                    <td className="p-3 text-center border-r border-blue-700 text-blue-900">
-                      {u.name}
-                    </td>
-                    <td className="p-3 text-center border-r border-blue-700 text-blue-900">
-                      {u.email}
-                    </td>
-                    <td className="p-3 text-center border-r border-blue-700 text-blue-900 capitalize">
-                      {u.role}
-                    </td>
-                    <td className="p-3 text-center border-r border-blue-700">
-                      <span
-                        className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${
-                          isBlocked
-                            ? 'bg-red-600 text-white'
-                            : 'bg-green-600 text-white'
-                        }`}
-                      >
-                        {isBlocked ? 'Blocked' : 'Active'}
-                      </span>
-                    </td>
-                    <td className="p-3 text-center text-blue-900">
-                      {isBlocked ? (
-                        <button
-                          onClick={() => handleUnblock(u._id)}
-                          className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold shadow"
-                        >
-                          Unblock
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => handleDelete(u._id)}
-                          className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-semibold shadow"
-                        >
-                          Delete
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
+              {userRows}
             </tbody>
           </table>
         )}

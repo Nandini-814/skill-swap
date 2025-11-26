@@ -79,11 +79,11 @@ const ProfilePage = () => {
       const token = localStorage.getItem("token");
       if (!token) return;
       try {
-        const [p, a, c, co] = await Promise.all([
+        const [p, a, co, c] = await Promise.all([
           axios.get("http://localhost:5000/api/sessions/pending", {
             headers: { "x-auth-token": token },
           }),
-          axios.get("http://localhost:5000/api/sessions/accepted", {
+          axios.get("http://localhost:5000/api/sessions/acceptedOnly", {
             headers: { "x-auth-token": token },
           }),
           axios.get("http://localhost:5000/api/sessions/completed", {

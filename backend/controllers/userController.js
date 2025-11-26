@@ -3,41 +3,34 @@ const path = require('path');
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 
-// Configure multer storage and file filter
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    // Save the image to the 'uploads/profile-pictures' folder
     cb(null, './uploads/profile-pictures');
   },
   filename: (req, file, cb) => {
-    // Use timestamp to avoid filename conflicts
     cb(null, Date.now() + path.extname(file.originalname));
   }
 });
 
-// File filter to ensure only images are accepted
 const fileFilter = (req, file, cb) => {
   const fileTypes = /jpeg|jpg|png|gif/;
   const extname = fileTypes.test(path.extname(file.originalname).toLowerCase());
   const mimeType = fileTypes.test(file.mimetype);
   
   if (extname && mimeType) {
-    return cb(null, true); // Accept the file
+    return cb(null, true);
   } else {
     cb('Error: Only images are allowed!');
   }
 };
 
-// Initialize multer with storage and file filter settings
 const upload = multer({ storage: storage, fileFilter: fileFilter });
 
-// Middleware for handling file upload (single file for profile picture)
 const uploadProfilePicture = upload.single('profilePicture');
 
-// Route to fetch user profile (GET)
 const getUserProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select('-password'); // Exclude password from the response
+    const user = await User.findById(req.user.id).select('-password');
     if (!user) {
       return res.status(404).json({ msg: 'User not found' });
     }

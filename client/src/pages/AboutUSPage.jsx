@@ -13,6 +13,7 @@ import ahmadImg from "../assets/ahmad.jpg";
 import wahajImg from "../assets/wahaj.jpg";
 import miraalImg from "../assets/miraal.jpg";
 import muneebImg from "../assets/muneeb.jpg";
+import hashimImg from "../assets/hashim.jpeg";
 
 // Team data with images
 const team = [
@@ -43,6 +44,13 @@ const team = [
     image: muneebImg,
     linkedin: "https://www.linkedin.com/in/muhammad-muneeb-147322247/",
     github: "https://github.com/themuneeeb",
+  },
+  {
+    name: "Hashim Wyne",
+    role: "Database Manager",
+    image: hashimImg,
+    linkedin: "https://www.linkedin.com",
+    github: "https://github.com",
   },
 ];
 
@@ -131,12 +139,12 @@ const AboutUsPage = () => {
           <h2 className="text-3xl font-bold text-center mb-10 text-blue-700">
             Meet the Team
           </h2>
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-10 max-w-6xl mx-auto">
+          <div className="flex justify-center gap-10 max-w-full mx-auto flex-wrap">
             {team.map((member, index) => (
               <motion.div
                 key={index}
                 whileHover={{ scale: 1.05 }}
-                className="bg-white/70 p-6 rounded-xl text-center shadow-lg border border-blue-500"
+                className="bg-white/70 p-6 rounded-xl text-center shadow-lg border border-blue-500 w-full sm:w-1/2 md:w-1/5"
               >
                 <div className="h-40 w-40 mx-auto rounded-full overflow-hidden mb-4 border-2 border-blue-500">
                   <img
@@ -145,9 +153,7 @@ const AboutUsPage = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">
-                  {member.name}
-                </h3>
+                <h3 className="text-xl font-semibold text-gray-900">{member.name}</h3>
                 <p className="text-sm text-blue-500">{member.role}</p>
                 <div className="flex justify-center gap-4 mt-3">
                   <a href={member.linkedin} target="_blank" rel="noreferrer">

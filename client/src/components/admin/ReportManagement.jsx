@@ -76,14 +76,19 @@ const ReportManagement = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:justify-between mb-4">
               <div className="space-y-1 text-left">
-                <p>
-                  <span className="font-bold">Reporter:</span> {r.reporter.name} ({r.reporter.email})
-                </p>
+                {/* Reporter */}
+                {r.reporter && (
+                  <p>
+                    <span className="font-bold">Reporter:</span> {r.reporter.name} ({r.reporter.email})
+                  </p>
+                )}
+                {/* Target User */}
                 {r.targetUser && (
                   <p>
                     <span className="font-bold">Target User:</span> {r.targetUser.name} ({r.targetUser.email})
                   </p>
                 )}
+                {/* Session */}
                 {r.session && (
                   <p>
                     <span className="font-bold">Session ID:</span> {r.session._id}

@@ -49,7 +49,7 @@ const Background = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-blue-500 to-blue-600">
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-blue-300 to-blue-200">
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.04),_transparent)] mix-blend-overlay" />
 
       {circles.map((circle, index) => (

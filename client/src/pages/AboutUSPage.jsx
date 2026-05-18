@@ -1,58 +1,11 @@
 import React, { useLayoutEffect } from "react";
 import { motion } from "framer-motion";
-import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 // Importing components
-import Navbar from "../components/navbar/Navbar"; // Import the Navbar component
+import Navbar from "../components/navbar/Navbar";
 import Footer from "../components/footer/Footer";
 import Background from "../components/background/Background";
 import "../components/background/Background.css";
-
-// Importing images
-import ahmadImg from "../assets/ahmad.jpg";
-import wahajImg from "../assets/wahaj.jpg";
-import miraalImg from "../assets/miraal.jpg";
-import muneebImg from "../assets/muneeb.jpg";
-import hashimImg from "../assets/hashim.jpeg";
-
-// Team data with images
-const team = [
-  {
-    name: "Ahmad Wyne",
-    role: "Backend Developer",
-    image: ahmadImg,
-    linkedin: "https://www.linkedin.com/in/ahmad-wyne-179511253/",
-    github: "https://github.com/ahmadwyne",
-  },
-  {
-    name: "Wahaj Asif",
-    role: "Frontend Developer",
-    image: wahajImg,
-    linkedin: "https://www.linkedin.com/in/muhammad-wahaj-asif-7a9118254/",
-    github: "https://github.com/coderwahaj",
-  },
-  {
-    name: "Miraal Fatima",
-    role: "Frontend Developer",
-    image: miraalImg,
-    linkedin: "https://www.linkedin.com/in/miraal-fatima-/",
-    github: "https://github.com/MiraalFatima",
-  },
-  {
-    name: "Muhammad Muneeb",
-    role: "Backend Developer",
-    image: muneebImg,
-    linkedin: "https://www.linkedin.com/in/muhammad-muneeb-147322247/",
-    github: "https://github.com/themuneeeb",
-  },
-  {
-    name: "Hashim Wyne",
-    role: "Database Manager",
-    image: hashimImg,
-    linkedin: "https://www.linkedin.com",
-    github: "https://github.com",
-  },
-];
 
 const AboutUsPage = () => {
   useLayoutEffect(() => {
@@ -75,8 +28,7 @@ const AboutUsPage = () => {
         {/* Hero Section */}
         <Background />
 
-        <div />
-        <section className="h-1/4 flex flex-col justify-center text-center py-8 px-4 ">
+        <section className="h-1/4 flex flex-col justify-center text-center py-8 px-4">
           <motion.h1
             initial={{ y: -40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -85,11 +37,12 @@ const AboutUsPage = () => {
           >
             About SkillSwap
           </motion.h1>
+
           <motion.p
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="text-lg font-semibold italic font-light max-w-xl mx-auto"
+            className="text-lg font-semibold italic max-w-xl mx-auto"
           >
             A futuristic peer-to-peer skill exchange platform, connecting
             learners and experts worldwide.
@@ -98,80 +51,35 @@ const AboutUsPage = () => {
 
         {/* Mission & Vision */}
         <section className="py-16 px-6 grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {/* Mission Block */}
-          <div>
-            <motion.div
-              initial={{ x: -40, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/20"
-            >
-              <h2 className="text-2xl font-semibold mb-2">Our Mission</h2>
-              <p className="text-white ">
-                To empower individuals to grow through collaborative learning
-                and skill-sharing communities.
-              </p>
-            </motion.div>
-          </div>
+          
+          {/* Mission */}
+          <motion.div
+            initial={{ x: -40, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/20"
+          >
+            <h2 className="text-2xl font-semibold mb-2">Our Mission</h2>
+            <p>
+              To empower individuals to grow through collaborative learning
+              and skill-sharing communities.
+            </p>
+          </motion.div>
 
-          {/* Vision Block */}
-          <div>
-            <motion.div
-              initial={{ x: 40, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/20"
-            >
-              <h2 className="text-2xl font-semibold mb-2">Our Vision</h2>
-              <p className="text-white">
-                A global network where anyone can teach and learn any
-                skill—seamlessly, affordably, and quickly.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+          {/* Vision */}
+          <motion.div
+            initial={{ x: 40, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/20"
+          >
+            <h2 className="text-2xl font-semibold mb-2">Our Vision</h2>
+            <p>
+              A global network where anyone can teach and learn any
+              skill—seamlessly, affordably, and quickly.
+            </p>
+          </motion.div>
 
-        {/* Team Section */}
-        <section
-          id="team"
-          className="py-16 px-6 bg-gradient-to-r from-blue-550 via-blue-450 to-white"
-        >
-          <h2 className="text-3xl font-bold text-center mb-10 text-blue-700">
-            Meet the Team
-          </h2>
-          <div className="flex justify-center gap-10 max-w-full mx-auto flex-wrap">
-            {team.map((member, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.05 }}
-                className="bg-white/70 p-6 rounded-xl text-center shadow-lg border border-blue-500 w-full sm:w-1/2 md:w-1/5"
-              >
-                <div className="h-40 w-40 mx-auto rounded-full overflow-hidden mb-4 border-2 border-blue-500">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900">{member.name}</h3>
-                <p className="text-sm text-blue-500">{member.role}</p>
-                <div className="flex justify-center gap-4 mt-3">
-                  <a href={member.linkedin} target="_blank" rel="noreferrer">
-                    <FaLinkedin
-                      className="text-blue-500 hover:text-blue-600"
-                      size={20}
-                    />
-                  </a>
-                  <a href={member.github} target="_blank" rel="noreferrer">
-                    <FaGithub
-                      className="text-gray-500 hover:text-gray-700"
-                      size={20}
-                    />
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </section>
 
         {/* Call to Action */}
@@ -187,6 +95,7 @@ const AboutUsPage = () => {
             Explore Skills
           </button>
         </section>
+
         <Footer />
       </div>
     </div>
